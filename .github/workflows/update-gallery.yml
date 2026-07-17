@@ -1,0 +1,59 @@
+name: Update gallery index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "gallery/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gallery-index
+  cancel-in-progress: true
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website
+        uses: actions/checkout@v4
+
+      - name: Build the gallery index
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          extensions = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
+          manifest = {}
+
+          for category in ("anime", "real"):
+              folder = Path("gallery") / category
+              manifest[category] = sorted(
+                  (
+                      path.as_posix()
+                      for path in folder.rglob("*")
+                      if path.is_file() and path.suffix.lower() in extensions
+                  ),
+                  reverse=True,
+              )
+
+          Path("gallery-manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Save the updated index
+        run: |
+          if git diff --quiet -- gallery-manifest.json; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery-manifest.json
+          git commit -m "Update gallery index"
+          git push
