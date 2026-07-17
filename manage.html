@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>管理照片｜Qiyu</title>
+    <meta name="description" content="Qiyu 网站的照片上传入口。" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
+  </head>
+  <body class="manage-page">
+    <header class="subpage-header">
+      <a class="brand" href="./index.html" aria-label="返回 Qiyu 首页">
+        <span class="brand-mark">祺</span>
+        <span>Qiyu</span>
+      </a>
+      <nav class="subpage-nav" aria-label="照片管理导航">
+        <a href="./gallery.html">查看相册</a>
+        <a href="./index.html">返回首页</a>
+      </nav>
+    </header>
+
+    <main class="manage-main">
+      <section class="manage-intro">
+        <p class="eyebrow">Owner Upload / GitHub</p>
+        <h1>把新作品放进对应的世界。</h1>
+        <p>选择分类后会进入 GitHub 上传页面。只有拥有仓库权限的账号可以提交照片，访客无法修改你的相册。</p>
+      </section>
+
+      <section class="manage-grid" aria-label="照片上传分类">
+        <article class="manage-card manage-card--anime">
+          <p class="card-kicker">World 01 / Imagination</p>
+          <h2>上传二次元照片</h2>
+          <p>适合动漫、Cosplay、科幻、玄幻、数字后期和漫展摄影。</p>
+          <a class="button primary" href="https://github.com/lihao134494-gif/qiyu-homepage/upload/main/gallery/anime" target="_blank" rel="noreferrer">进入二次元上传</a>
+        </article>
+        <article class="manage-card manage-card--real">
+          <p class="card-kicker">World 02 / Reality</p>
+          <h2>上传三次元照片</h2>
+          <p>适合真人摄影、街拍、棚拍和个人约拍作品。</p>
+          <a class="button" href="https://github.com/lihao134494-gif/qiyu-homepage/upload/main/gallery/real" target="_blank" rel="noreferrer">进入三次元上传</a>
+        </article>
+      </section>
+
+      <section class="manage-guide">
+        <h2>上传只需要三步</h2>
+        <ol class="manage-steps">
+          <li>在 GitHub 页面选择或拖入一张或多张照片。</li>
+          <li>页面底部点击“Commit changes”保存照片。</li>
+          <li>等待约一分钟，返回公开相册刷新即可看到新作品。</li>
+        </ol>
+        <p class="manage-note">建议使用 JPG、PNG、WebP 或 AVIF；单张图片尽量控制在 5MB 以内。文件名会显示为照片标题，例如 <code>上海夜景-01.jpg</code>。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>仅站主 GitHub 账号可以上传</span>
+      <div class="footer-links">
+        <a href="./gallery.html">查看公开相册</a>
+        <a href="./index.html">返回首页</a>
+      </div>
+    </footer>
+  </body>
+</html>
