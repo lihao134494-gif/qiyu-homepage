@@ -33,7 +33,7 @@ function renderPhotos(container, paths) {
 
       const image = document.createElement("img");
       image.src = encodeURI(`./${photo.path}`);
-      image.alt = formatTitle(photo.name) || "Qiyu 摄影作品";
+      image.alt = formatTitle(photo.name) || "埼玉摄影作品";
       image.loading = "lazy";
       image.decoding = "async";
 
