@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Global Design Tokens — Low-Contrast Editorial System (cosmos.so inspired)
+   所有颜色、圆角、边距、动效曲线统一在此定义，全项目通过语义 Token 使用。
+   ========================================================================== */
+
+:root {
+  /* Palette: Light (柔和石膏浅色调，低对比度不刺眼) */
+  --bg-canvas: #f7f6f3;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #efeee8;
+  --bg-glass: rgba(247, 246, 243, 0.76);
+  --bg-glass-strong: rgba(255, 255, 255, 0.86);
+
+  --fg-primary: #232320;
+  --fg-secondary: #6d6c66;
+  --fg-muted: #98968e;
+
+  --border-subtle: rgba(35, 35, 32, 0.08);
+  --border-strong: rgba(35, 35, 32, 0.16);
+
+  --accent: #52685a;
+  --accent-soft: rgba(82, 104, 90, 0.10);
+  --accent-fg: #f9f8f5;
+
+  --warm: #9e6b5b;
+  --warm-soft: rgba(158, 107, 91, 0.11);
+
+  --danger: #b56155;
+  --danger-soft: rgba(181, 97, 85, 0.10);
+
+  --shadow-soft: 0 1px 2px rgba(24, 24, 22, 0.04), 0 12px 32px -16px rgba(24, 24, 22, 0.08);
+  --shadow-lift: 0 4px 12px rgba(24, 24, 22, 0.05), 0 24px 48px -20px rgba(24, 24, 22, 0.12);
+
+  /* Layout & Spacing Tokens (全站统一边距) */
+  --container-max: 76rem;
+  --space-page-x: clamp(1rem, 3.2vw, 2.5rem);
+  --space-section-y: clamp(2.75rem, 6vw, 5rem);
+  --space-card: clamp(1.25rem, 2.4vw, 1.875rem);
+  --space-gap-xs: 0.5rem;
+  --space-gap-sm: 0.75rem;
+  --space-gap-md: 1.25rem;
+  --space-gap-lg: 2rem;
+
+  /* Radius Tokens */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Motion Tokens */
+  --ease-cosmos: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 540ms;
+
+  /* Typography */
+  --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
+}
+
+.dark {
+  /* Palette: Dark (低对比度深炭灰，柔和护眼，非纯黑) */
+  --bg-canvas: #141413;
+  --bg-surface: #1b1b19;
+  --bg-surface-subtle: #232320;
+  --bg-glass: rgba(20, 20, 19, 0.78);
+  --bg-glass-strong: rgba(27, 27, 25, 0.88);
+
+  --fg-primary: #e8e6e0;
+  --fg-secondary: #9a9890;
+  --fg-muted: #6c6b65;
+
+  --border-subtle: rgba(232, 230, 224, 0.08);
+  --border-strong: rgba(232, 230, 224, 0.17);
+
+  --accent: #a2b8a9;
+  --accent-soft: rgba(162, 184, 169, 0.14);
+  --accent-fg: #141413;
+
+  --warm: #cfa191;
+  --warm-soft: rgba(207, 161, 145, 0.13);
+
+  --danger: #dc8c7e;
+  --danger-soft: rgba(220, 140, 126, 0.14);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 36px -18px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 6px 18px rgba(0, 0, 0, 0.25), 0 28px 56px -20px rgba(0, 0, 0, 0.55);
+}

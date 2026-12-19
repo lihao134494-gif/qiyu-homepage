@@ -8,169 +8,19 @@
       name="description"
       content="埼玉的视觉作品集：二次元动漫、科幻、玄幻、数字后期与漫展摄影，以及三次元真人、街拍、棚拍和个人约拍。"
     />
-    <link rel="stylesheet" href="./styles.css?v=14" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("qiyu_theme") || "system";
+        var dark =
+          saved === "dark" ||
+          (saved === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <script type="module" crossorigin src="./app/dev-SQnmcqZ3.js"></script>
+    <link rel="stylesheet" crossorigin href="./app/dev-BKDyN4ej.css">
   </head>
   <body>
-    <div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
-    <header class="site-header" data-header>
-      <a class="brand" href="#home" aria-label="回到首页">
-        <span class="brand-mark">埼</span>
-        <span>埼玉</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav>
-        <a href="#worlds" data-nav-link="worlds">探索</a>
-        <a href="#anime" data-nav-link="anime">二次元</a>
-        <a href="#real" data-nav-link="real">三次元</a>
-        <a href="./gallery.html">相册</a>
-        <a href="#about" data-nav-link="about">关于</a>
-        <a href="#contact" data-nav-link="contact">联系</a>
-      </nav>
-    </header>
-
-    <main id="home">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="eyebrow">埼玉 / Photography & Visual Creation</p>
-          <h1 id="hero-title">在幻想与现实之间，留下属于你的画面。</h1>
-          <p class="hero-copy">
-            一边拍摄动漫、科幻与幻想世界，一边记录真实人物与城市瞬间。镜头负责看见，后期负责让想象发生。
-          </p>
-          <div class="hero-tags" aria-label="创作方向">
-            <a href="#anime">二次元创作</a>
-            <a href="#real">三次元摄影</a>
-            <a href="#contact">个人约拍</a>
-          </div>
-          <div class="hero-actions" aria-label="主页快捷操作">
-            <a class="button primary" href="#worlds">进入作品集</a>
-            <a class="button secondary" href="#contact">预约拍摄</a>
-          </div>
-        </div>
-        <a class="scroll-cue" href="#worlds" aria-label="滚动到作品入口">
-          <span></span>
-        </a>
-      </section>
-
-      <div class="story-flow">
-      <section class="section reveal story-section" id="worlds" data-section="worlds">
-        <div class="chapter-mark"><span>01</span><small>Explore</small></div>
-        <div class="section-body">
-          <div class="section-heading">
-            <h2>两个世界，同一种对画面的认真。</h2>
-            <p>选择你想进入的方向。二次元负责构建想象，三次元负责记录真实。</p>
-          </div>
-          <div class="world-portals">
-            <a class="world-portal world-portal--anime" href="#anime">
-              <span class="card-kicker">World 01 / Imagination</span>
-              <strong>二次元创作</strong>
-              <span>动漫、科幻、玄幻、数字后期与漫展摄影</span>
-              <b>进入幻想世界 ↘</b>
-            </a>
-            <a class="world-portal world-portal--real" href="#real">
-              <span class="card-kicker">World 02 / Reality</span>
-              <strong>三次元摄影</strong>
-              <span>真人摄影、街拍、棚拍与个人约拍</span>
-              <b>进入真实世界 ↘</b>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section reveal story-section world-section world-section--anime" id="anime" data-section="anime">
-        <div class="chapter-mark"><span>02</span><small>Anime</small></div>
-        <div class="section-body">
-          <div class="section-heading">
-            <h2>把幻想角色和不存在的世界，带到镜头前。</h2>
-            <p>真人拍摄的 Cosplay 也按创作主题归入这里，让角色、设定和氛围成为主角。</p>
-          </div>
-          <div class="genre-list" aria-label="二次元创作分类">
-            <a href="./gallery.html#style=动漫">动漫</a><a href="./gallery.html#style=科幻">科幻</a><a href="./gallery.html#style=玄幻">玄幻</a><a href="./gallery.html#style=数字后期">数字后期</a><a href="./gallery.html#style=漫展摄影">漫展摄影</a>
-          </div>
-          <a class="project-card featured-work" href="./works/asuka.html">
-            <span class="project-media">
-              <img src="./assets/asuka.jpg" alt="明日香 Cosplay 二次元主题摄影" width="2200" height="1752" loading="lazy" />
-            </span>
-            <span class="project-copy">
-              <span class="card-kicker">Featured / Cosplay Portrait</span>
-              <strong>明日香</strong>
-              <span>以角色形象为核心，通过构图、裁切与视觉编排保留人物张力。</span>
-              <span class="project-link">查看完整作品 <b>↗</b></span>
-            </span>
-          </a>
-          <div class="direction-grid">
-            <article><span>01</span><h3>角色与动漫</h3><p>围绕角色设定、服装与情绪完成画面表达。</p></article>
-            <article><span>02</span><h3>科幻与玄幻</h3><p>用光影、环境和概念设定建立完整世界观。</p></article>
-            <article><span>03</span><h3>数字后期</h3><p>通过调色与合成，让拍摄素材抵达想象中的画面。</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section reveal story-section world-section world-section--real" id="real" data-section="real">
-        <div class="chapter-mark"><span>03</span><small>Reality</small></div>
-        <div class="section-body">
-          <div class="section-heading">
-            <h2>真实的人、真实的光，也值得被认真记录。</h2>
-            <p>从自然街景到可控影棚，根据人物状态和拍摄目的选择最合适的表达。</p>
-          </div>
-          <div class="real-services">
-            <article><span>01</span><h3>真人摄影</h3><p>以人物本身为核心，保留自然状态与真实情绪。</p></article>
-            <article><span>02</span><h3>街拍</h3><p>借助城市空间、自然光线与偶发瞬间完成叙事。</p></article>
-            <article><span>03</span><h3>棚拍</h3><p>控制光线、背景和造型，获得稳定、纯粹的肖像表达。</p></article>
-            <article><span>04</span><h3>个人约拍</h3><p>拍摄前沟通风格与用途，共同完成属于你的画面。</p></article>
-          </div>
-          <div class="booking-callout">
-            <div><span class="card-kicker">Booking / Collaboration</span><h3>想拍一组属于你的照片？</h3><p>告诉我城市、拍摄方向和大致时间，我们从想法开始聊。</p></div>
-            <a class="button primary" href="#contact">咨询约拍</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section intro reveal story-section" id="about" data-section="about">
-        <div class="chapter-mark"><span>04</span><small>About</small></div>
-        <div class="section-body intro-grid">
-          <h2>镜头之外，我也在意作品最后如何被看见。</h2>
-          <div class="intro-copy">
-            <p>我在二次元与三次元之间寻找不同的视觉表达：既喜欢角色、幻想与后期带来的创造空间，也重视真实人物在自然状态下的情绪。</p>
-            <p>这里会持续收录新的拍摄和创作。无论是漫展返图、角色约拍，还是街拍、棚拍与个人写真，都可以从一次具体的沟通开始。</p>
-            <div class="inline-stats" aria-label="创作关键词">
-              <span><strong>2</strong> 个创作世界</span>
-              <span><strong>9</strong> 个拍摄方向</span>
-              <span><strong>∞</strong> 持续创作</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section contact reveal story-section" id="contact" data-section="contact">
-        <div class="chapter-mark"><span>05</span><small>Contact</small></div>
-        <div class="section-body contact-layout">
-        <div>
-          <h2>想约拍、合作，或者聊一个还没成形的画面？</h2>
-        </div>
-        <div class="contact-panel">
-          <a href="mailto:lihao134494@gmail.com">lihao134494@gmail.com</a>
-          <a href="#anime">查看二次元作品</a>
-          <a href="#real">了解三次元拍摄</a>
-        </div>
-        </div>
-      </section>
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <span>© 2026 埼玉</span>
-      <div class="footer-links">
-        <a href="./gallery.html">公开相册</a>
-        <a href="./manage.html">管理照片</a>
-        <a href="#home">回到顶部</a>
-      </div>
-    </footer>
-
-    <script src="./script.js?v=6"></script>
-    <script src="./bg.js?v=2"></script>
+    <div id="root"></div>
   </body>
 </html>
