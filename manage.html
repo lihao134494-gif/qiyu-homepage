@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>管理照片｜埼玉</title>
-    <meta name="description" content="埼玉网站的照片上传入口。" />
-    <link rel="stylesheet" href="./styles.css?v=8" />
+    <meta name="description" content="埼玉网站的照片直传与风格管理页面。" />
+    <link rel="stylesheet" href="./styles.css?v=12" />
   </head>
   <body class="manage-page">
     <header class="subpage-header">
@@ -14,50 +14,96 @@
         <span>埼玉</span>
       </a>
       <nav class="subpage-nav" aria-label="照片管理导航">
-        <a href="./gallery.html">查看相册</a>
+        <a href="./gallery.html">查看公开相册</a>
         <a href="./index.html">返回首页</a>
       </nav>
     </header>
 
     <main class="manage-main">
       <section class="manage-intro">
-        <p class="eyebrow">Owner Upload / GitHub</p>
-        <h1>把新作品放进对应的世界。</h1>
-        <p>选择分类后会进入 GitHub 上传页面。只有拥有仓库权限的账号可以提交照片，访客无法修改你的相册。</p>
+        <p class="eyebrow">Direct Upload / Manage</p>
+        <h1>直接在这里传照片、建新风格。</h1>
+        <p>不用跳转 GitHub 网页。首次填入你的仓库令牌后，就能直接在当前页面选图上传、自动新建风格并管理已有照片。</p>
       </section>
 
-      <section class="manage-grid" aria-label="照片上传分类">
-        <article class="manage-card manage-card--anime">
-          <p class="card-kicker">World 01 / Imagination</p>
-          <h2>上传二次元照片</h2>
-          <p>适合动漫、Cosplay、科幻、玄幻、数字后期和漫展摄影。</p>
-          <a class="button primary" href="https://github.com/lihao134494-gif/qiyu-homepage/upload/main/gallery/anime" target="_blank" rel="noreferrer">进入二次元上传</a>
-        </article>
-        <article class="manage-card manage-card--real">
-          <p class="card-kicker">World 02 / Reality</p>
-          <h2>上传三次元照片</h2>
-          <p>适合真人摄影、街拍、棚拍和个人约拍作品。</p>
-          <a class="button" href="https://github.com/lihao134494-gif/qiyu-homepage/upload/main/gallery/real" target="_blank" rel="noreferrer">进入三次元上传</a>
-        </article>
+      <section class="manage-guide token-box" data-token-box>
+        <div class="token-head">
+          <div>
+            <h2>站主授权</h2>
+            <p class="token-status" data-token-status>未连接：上传或删除前，请先填入一次 GitHub 令牌（仅保存在你当前浏览器）。</p>
+          </div>
+          <button class="button secondary token-toggle" type="button" data-token-toggle hidden>更换 / 清除</button>
+        </div>
+
+        <div class="token-form" data-token-form>
+          <ol class="token-steps">
+            <li>点右侧按钮打开 GitHub 令牌页：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">去创建令牌 ↗</a></li>
+            <li><b>Repository access</b> 选 <code>Only select repositories</code> → 选 <code>qiyu-homepage</code>。</li>
+            <li>展开 <b>Repository permissions</b> → 把 <b>Contents</b> 改成 <code>Read and write</code> → 底部点 <b>Generate token</b> 并复制。</li>
+          </ol>
+          <div class="token-input-row">
+            <input type="password" class="style-input" data-token-input placeholder="粘贴 github_pat_... 或 ghp_... 令牌" autocomplete="off" />
+            <button class="button primary" type="button" data-token-save>保存并验证</button>
+            <button class="button secondary" type="button" data-token-clear hidden>清除令牌</button>
+          </div>
+          <p class="token-msg" data-token-msg aria-live="polite"></p>
+        </div>
       </section>
 
-      <section class="manage-guide">
-        <h2>上传只需要三步</h2>
-        <ol class="manage-steps">
-          <li>在 GitHub 页面选择或拖入一张或多张照片。</li>
-          <li>页面底部点击“Commit changes”保存照片。</li>
-          <li>等待约一分钟，返回公开相册刷新即可看到新作品。</li>
-        </ol>
-        <p class="manage-note">建议使用 JPG、PNG、WebP 或 AVIF；单张图片尽量控制在 5MB 以内。文件名会显示为照片标题，例如 <code>上海夜景-01.jpg</code>。</p>
+      <section class="manage-guide upload-builder" aria-label="站内直传照片">
+        <h2>① 选世界 → ② 选或新建风格 → ③ 拖入照片上传</h2>
+
+        <div class="world-switch" role="radiogroup" aria-label="选择世界">
+          <label><input type="radio" name="world" value="anime" checked /> 二次元</label>
+          <label><input type="radio" name="world" value="real" /> 三次元</label>
+        </div>
+
+        <p class="builder-label">已有风格（点一下选中）：</p>
+        <div class="style-chips" data-style-chips></div>
+
+        <label class="builder-label" for="style-input">或者输入一个新风格名（上传时自动新建文件夹）：</label>
+        <input id="style-input" class="style-input" type="text" maxlength="20" placeholder="例如：科幻、街拍、汉服、夜景" />
+
+        <p class="builder-preview">目标位置：<code data-upload-path>gallery/anime/动漫/</code></p>
+
+        <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="点击或拖拽图片到这里">
+          <input type="file" accept="image/*" multiple data-file-input hidden />
+          <strong>点击选择照片，或直接把照片拖到这里</strong>
+          <span>支持多张同时上传（JPG / PNG / WebP / GIF），超过 4MB 的大图会自动温和压缩</span>
+        </div>
+
+        <div class="upload-queue" data-upload-queue></div>
+
+        <div class="upload-actions">
+          <button class="button primary" type="button" data-upload-btn disabled>上传照片</button>
+          <button class="button secondary" type="button" data-clear-queue hidden>清空列表</button>
+        </div>
+        <p class="upload-status" data-upload-status aria-live="polite"></p>
+      </section>
+
+      <section class="manage-guide" aria-label="管理已有照片">
+        <div class="manage-list-head">
+          <div>
+            <h2>已有照片</h2>
+            <p class="builder-label">这里展示当前相册中的作品，连接站主授权后可以直接删除。</p>
+          </div>
+          <button class="button secondary" type="button" data-refresh-list>刷新列表</button>
+        </div>
+        <div class="manage-photo-list" data-manage-list>
+          <div class="gallery-state">正在读取照片列表…</div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>仅站主 GitHub 账号可以上传</span>
+      <span>仅持有令牌的站主可修改相册</span>
       <div class="footer-links">
         <a href="./gallery.html">查看公开相册</a>
         <a href="./index.html">返回首页</a>
       </div>
     </footer>
+
+    <script src="./manage.js?v=2"></script>
+    <script src="./bg.js?v=2"></script>
   </body>
 </html>

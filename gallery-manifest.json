@@ -1,7 +1,9 @@
 {
-  "anime": [
-    "gallery/anime/DSC08108.jpg",
-    "gallery/anime/DSC08036.jpg"
-  ],
-  "real": []
+  "anime": {
+    "精选": [
+      "gallery/anime/DSC08108.jpg",
+      "gallery/anime/DSC08036.jpg"
+    ]
+  },
+  "real": {}
 }

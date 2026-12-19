@@ -22,30 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build the gallery index
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          extensions = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
-          manifest = {}
-
-          for category in ("anime", "real"):
-              folder = Path("gallery") / category
-              manifest[category] = sorted(
-                  (
-                      path.as_posix()
-                      for path in folder.rglob("*")
-                      if path.is_file() and path.suffix.lower() in extensions
-                  ),
-                  reverse=True,
-              )
-
-          Path("gallery-manifest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8",
-          )
-          PY
+        run: python3 scripts/build_manifest.py
 
       - name: Save the updated index
         run: |
