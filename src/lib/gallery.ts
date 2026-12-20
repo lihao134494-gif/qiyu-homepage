@@ -83,6 +83,37 @@ export function flattenManifest(manifest: GalleryManifest, useRawGithub = false)
   return items;
 }
 
+export const FEATURED_WORKS: GalleryPhoto[] = [
+  {
+    world: "anime",
+    worldLabel: "二次元",
+    style: "精选",
+    path: "assets/asuka.jpg",
+    src: "./assets/asuka.jpg",
+    title: "明日香 Cosplay",
+  },
+  {
+    world: "anime",
+    worldLabel: "二次元",
+    style: "概念",
+    path: "assets/hero-anime-homepage.png",
+    src: "./assets/hero-anime-homepage.png",
+    title: "山坡工作室",
+  },
+];
+
+export function matchesSearch(photo: GalleryPhoto, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const hay = `${photo.title} ${photo.style} ${photo.worldLabel} ${photo.path}`.toLowerCase();
+  if (hay.includes(q)) return true;
+  const tokens = q.split(/\s+/).filter(Boolean);
+  if (tokens.length > 1 && tokens.every((t) => hay.includes(t))) return true;
+  const core = q.replace(/(角色|摄影|照片|作品|风格|人像)$/g, "").trim();
+  if (core.length >= 2 && hay.includes(core)) return true;
+  return false;
+}
+
 export async function fetchManifest(): Promise<GalleryManifest> {
   const res = await fetch(`./gallery-manifest.json?v=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Manifest HTTP ${res.status}`);

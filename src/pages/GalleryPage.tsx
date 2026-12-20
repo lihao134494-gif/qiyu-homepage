@@ -5,7 +5,14 @@ import { Button } from "@/components/ui/button";
 import { PageTransition } from "@/components/Motion";
 import { MasonryWall } from "@/components/MasonryWall";
 import type { LightboxItem } from "@/components/Lightbox";
-import { fetchManifest, flattenManifest, type GalleryPhoto, type WorldKey } from "@/lib/gallery";
+import {
+  FEATURED_WORKS,
+  fetchManifest,
+  flattenManifest,
+  matchesSearch,
+  type GalleryPhoto,
+  type WorldKey,
+} from "@/lib/gallery";
 import { cn } from "@/lib/utils";
 
 type WorldFilter = "all" | WorldKey;
@@ -24,12 +31,14 @@ export function GalleryPage() {
   const [style, setStyle] = useState<string>(searchParams.get("style") || "全部");
   const [query, setQuery] = useState<string>(searchParams.get("q") || "");
 
-  // 同步顶栏全局搜索带来的 URL ?q= 变化
+  // 同步 URL 参数（包括顶栏全局搜索跳转 /gallery?q=... 时自动重置世界与风格筛选）
   useEffect(() => {
-    const urlQ = searchParams.get("q");
-    if (urlQ !== null) setQuery(urlQ);
     const urlW = searchParams.get("world");
-    if (urlW === "anime" || urlW === "real") setWorld(urlW);
+    const urlS = searchParams.get("style");
+    const urlQ = searchParams.get("q");
+    setWorld(urlW === "anime" || urlW === "real" ? urlW : "all");
+    setStyle(urlS || "全部");
+    setQuery(urlQ ?? "");
   }, [searchParams]);
 
   useEffect(() => {
@@ -58,9 +67,14 @@ export function GalleryPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const allPhotos = useMemo(() => {
+    const seen = new Set(photos.map((p) => p.path));
+    return [...photos, ...FEATURED_WORKS.filter((f) => !seen.has(f.path))];
+  }, [photos]);
+
   const worldPhotos = useMemo(
-    () => (world === "all" ? photos : photos.filter((p) => p.world === world)),
-    [photos, world]
+    () => (world === "all" ? allPhotos : allPhotos.filter((p) => p.world === world)),
+    [allPhotos, world]
   );
 
   const styleCounts = useMemo(() => {
@@ -75,14 +89,7 @@ export function GalleryPage() {
   const visiblePhotos = useMemo(() => {
     const base =
       activeStyle === "全部" ? worldPhotos : worldPhotos.filter((p) => p.style === activeStyle);
-    const q = query.trim().toLowerCase();
-    if (!q) return base;
-    return base.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.style.toLowerCase().includes(q) ||
-        p.worldLabel.toLowerCase().includes(q)
-    );
+    return base.filter((p) => matchesSearch(p, query));
   }, [worldPhotos, activeStyle, query]);
 
   const lightboxItems = useMemo<LightboxItem[]>(
@@ -104,8 +111,8 @@ export function GalleryPage() {
     setSearchParams(params, { replace: true });
   };
 
-  const animeCount = photos.filter((p) => p.world === "anime").length;
-  const realCount = photos.filter((p) => p.world === "real").length;
+  const animeCount = allPhotos.filter((p) => p.world === "anime").length;
+  const realCount = allPhotos.filter((p) => p.world === "real").length;
 
   return (
     <PageTransition>
@@ -121,7 +128,7 @@ export function GalleryPage() {
               >
                 {(
                   [
-                    ["all", "Featured", photos.length],
+                    ["all", "Featured", allPhotos.length],
                     ["anime", "二次元", animeCount],
                     ["real", "三次元", realCount],
                   ] as const
