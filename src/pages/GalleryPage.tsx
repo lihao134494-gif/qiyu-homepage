@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Images, Upload } from "lucide-react";
+import { Images, Search, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { PageTransition } from "@/components/Motion";
+import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { useLightbox, type LightboxItem } from "@/components/Lightbox";
 import { fetchManifest, flattenManifest, type GalleryPhoto, type WorldKey } from "@/lib/gallery";
 import { COSMOS_EASE, cn } from "@/lib/utils";
@@ -23,6 +25,23 @@ export function GalleryPage() {
     initialWorld === "anime" || initialWorld === "real" ? initialWorld : "all"
   );
   const [style, setStyle] = useState<string>(searchParams.get("style") || "全部");
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.key === "/" &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
+      ) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -49,13 +68,18 @@ export function GalleryPage() {
   const activeStyle =
     style === "全部" || styleCounts.some(([name]) => name === style) ? style : "全部";
 
-  const visiblePhotos = useMemo(
-    () =>
-      activeStyle === "全部"
-        ? worldPhotos
-        : worldPhotos.filter((p) => p.style === activeStyle),
-    [worldPhotos, activeStyle]
-  );
+  const visiblePhotos = useMemo(() => {
+    const base =
+      activeStyle === "全部" ? worldPhotos : worldPhotos.filter((p) => p.style === activeStyle);
+    const q = query.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.style.toLowerCase().includes(q) ||
+        p.worldLabel.toLowerCase().includes(q)
+    );
+  }, [worldPhotos, activeStyle, query]);
 
   const lightboxItems = useMemo<LightboxItem[]>(
     () =>
@@ -112,32 +136,56 @@ export function GalleryPage() {
             </Link>
           </div>
 
-          {/* 世界切换 Tab + 风格筛选药丸 */}
+          {/* 世界切换 Tab + 实时搜索 + 风格筛选药丸 */}
           <div className="mt-10 flex flex-col gap-4 border-b border-line pb-6">
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  ["all", `全部作品`, photos.length],
-                  ["anime", `二次元`, animeCount],
-                  ["real", `三次元`, realCount],
-                ] as const
-              ).map(([key, label, count]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => selectWorld(key)}
-                  aria-pressed={world === key}
-                  className={cn(
-                    "inline-flex cursor-pointer items-center gap-2 rounded-pill px-4 py-2 text-sm font-medium transition-all duration-200",
-                    world === key
-                      ? "bg-fg text-canvas shadow-soft"
-                      : "border border-line bg-glass-strong text-fg-secondary hover:border-line-strong hover:text-fg"
-                  )}
-                >
-                  <span>{label}</span>
-                  <span className="text-xs opacity-65 tabular-nums">{count}</span>
-                </button>
-              ))}
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    ["all", `全部作品`, photos.length],
+                    ["anime", `二次元`, animeCount],
+                    ["real", `三次元`, realCount],
+                  ] as const
+                ).map(([key, label, count]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => selectWorld(key)}
+                    aria-pressed={world === key}
+                    className={cn(
+                      "inline-flex cursor-pointer items-center gap-2 rounded-pill px-4 py-2 text-sm font-medium transition-all duration-200",
+                      world === key
+                        ? "bg-fg text-canvas shadow-soft"
+                        : "border border-line bg-glass-strong text-fg-secondary hover:border-line-strong hover:text-fg"
+                    )}
+                  >
+                    <span>{label}</span>
+                    <span className="text-xs opacity-65 tabular-nums">{count}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-fg-muted" />
+                <Input
+                  ref={searchRef}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜索标题或风格…（按 /）"
+                  aria-label="搜索照片"
+                  className="h-9 rounded-pill bg-glass-strong pr-8 pl-8 text-xs backdrop-blur-md"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label="清空搜索"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {styleCounts.length > 0 && (
@@ -211,16 +259,14 @@ export function GalleryPage() {
                     transition={{ duration: 0.42, delay: (idx % 6) * 0.04, ease: COSMOS_EASE }}
                     className="group mb-gap-md break-inside-avoid overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                   >
-                    <div className="overflow-hidden bg-surface-subtle">
-                      <img
-                        src={photo.src}
-                        alt={`${photo.style} · ${photo.title}`}
-                        loading="lazy"
-                        decoding="async"
-                        onClick={(e) => open(lightboxItems, idx, e.currentTarget)}
-                        className="block w-full cursor-zoom-in object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                      />
-                    </div>
+                    <ProgressiveImage
+                      src={photo.src}
+                      alt={`${photo.style} · ${photo.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      onClick={(e) => open(lightboxItems, idx, e.currentTarget)}
+                      className="cursor-zoom-in object-cover group-hover:scale-[1.025]"
+                    />
                     <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-xs">
                       <span className="truncate font-medium text-fg">{photo.title}</span>
                       <Badge variant="default" className="shrink-0 px-2.5 py-0.5 text-[11px]">

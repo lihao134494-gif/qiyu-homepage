@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, ExternalLink, ImagePlus, KeyRound, RefreshCw, Trash2, Upload, X } from "lucide-react";
+import { Check, CheckCircle2, ExternalLink, FolderInput, ImagePlus, KeyRound, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -94,6 +94,15 @@ export function ManagePage() {
   const [busy, setBusy] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<{ text: string; type?: "ok" | "error" }>({ text: "" });
   const [deletingPath, setDeletingPath] = useState<string | null>(null);
+  const [editing, setEditing] = useState<{
+    path: string;
+    world: WorldKey;
+    style: string;
+    title: string;
+    origWorld: WorldKey;
+    origStyle: string;
+  } | null>(null);
+  const [moving, setMoving] = useState(false);
 
   const ghFetch = useCallback(
     async (url: string, options: RequestInit = {}, overrideToken?: string) => {
@@ -313,6 +322,74 @@ export function ManagePage() {
       setUploadMsg({ text: `上传中断：${(err as Error).message}`, type: "error" });
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleMove = async () => {
+    if (!editing || !connected || !token || moving) return;
+    const nextStyle = cleanStyle(editing.style) || "精选";
+    const ext = (editing.path.split(".").pop() || "jpg").toLowerCase();
+    const rawBase = cleanName(editing.title) || editing.path.split("/").pop()!.replace(/\.[^.]+$/, "");
+    const nextPath = `gallery/${editing.world}/${nextStyle}/${rawBase}.${ext}`;
+
+    if (nextPath === editing.path) {
+      setEditing(null);
+      return;
+    }
+
+    setMoving(true);
+    try {
+      // 1. 拉取原文件内容与 sha
+      const oldMeta = await ghFetch(`${GITHUB_API}/contents/${encodePath(editing.path)}?ref=${BRANCH}`);
+      let base64Content: string = (oldMeta.content || "").replace(/\s/g, "");
+      if (!base64Content && oldMeta.download_url) {
+        const blob = await fetch(oldMeta.download_url).then((r) => r.blob());
+        base64Content = await blobToBase64(blob);
+      }
+
+      // 2. 写入新路径
+      await ghFetch(`${GITHUB_API}/contents/${encodePath(nextPath)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: `Move photo: ${editing.path} -> ${nextPath}`,
+          content: base64Content,
+          branch: BRANCH,
+        }),
+      });
+
+      // 3. 删除旧路径
+      await ghFetch(`${GITHUB_API}/contents/${encodePath(editing.path)}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: `Remove old path after move: ${editing.path}`,
+          sha: oldMeta.sha,
+          branch: BRANCH,
+        }),
+      });
+
+      // 4. 同步更新 gallery-manifest.json
+      const { sha: manifestSha, manifest: latest } = await getRemoteManifest();
+      if (latest[editing.origWorld]?.[editing.origStyle]) {
+        latest[editing.origWorld][editing.origStyle] = latest[editing.origWorld][
+          editing.origStyle
+        ].filter((p) => p !== editing.path);
+        if (!latest[editing.origWorld][editing.origStyle].length) {
+          delete latest[editing.origWorld][editing.origStyle];
+        }
+      }
+      latest[editing.world][nextStyle] = [
+        nextPath,
+        ...(latest[editing.world][nextStyle] || []).filter((p) => p !== nextPath),
+      ];
+      await saveRemoteManifest(latest, manifestSha, `Move gallery photo -> ${editing.world}/${nextStyle}`);
+      setManifest(latest);
+      setEditing(null);
+    } catch (err) {
+      window.alert(`移动/重命名失败：${(err as Error).message}`);
+    } finally {
+      setMoving(false);
     }
   };
 
@@ -688,24 +765,108 @@ export function ManagePage() {
                           className="h-full w-full cursor-zoom-in object-cover transition-transform duration-300 hover:scale-[1.03]"
                         />
                       </div>
-                      <figcaption className="flex items-center justify-between gap-2 p-3">
-                        <div className="min-w-0">
-                          <Badge variant="default" className="px-2 py-0.5 text-[10px]">
-                            {photo.worldLabel} · {photo.style}
-                          </Badge>
-                          <div className="mt-1 truncate text-xs font-medium text-fg">{photo.title}</div>
+                      <figcaption className="space-y-2.5 p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <Badge variant="default" className="px-2 py-0.5 text-[10px]">
+                              {photo.worldLabel} · {photo.style}
+                            </Badge>
+                            <div className="mt-1 truncate text-xs font-medium text-fg">{photo.title}</div>
+                          </div>
+                          {connected && (
+                            <div className="flex shrink-0 items-center gap-1">
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                title="修改风格或标题"
+                                onClick={() =>
+                                  setEditing(
+                                    editing?.path === photo.path
+                                      ? null
+                                      : {
+                                          path: photo.path,
+                                          world: photo.world,
+                                          style: photo.style,
+                                          title: photo.path.split("/").pop()!.replace(/\.[^.]+$/, ""),
+                                          origWorld: photo.world,
+                                          origStyle: photo.style,
+                                        }
+                                  )
+                                }
+                                className="h-7 px-2 text-[11px]"
+                              >
+                                <FolderInput className="h-3 w-3" />
+                              </Button>
+                              <Button
+                                variant="danger"
+                                size="sm"
+                                disabled={deletingPath === photo.path}
+                                onClick={() => handleDelete(photo.world, photo.style, photo.path)}
+                                className="h-7 px-2 text-[11px]"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          )}
                         </div>
-                        {connected && (
-                          <Button
-                            variant="danger"
-                            size="sm"
-                            disabled={deletingPath === photo.path}
-                            onClick={() => handleDelete(photo.world, photo.style, photo.path)}
-                            className="h-7 shrink-0 px-2.5 text-[11px]"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                            {deletingPath === photo.path ? "删除中" : "删除"}
-                          </Button>
+
+                        {editing?.path === photo.path && (
+                          <div className="space-y-2 border-t border-line pt-2.5">
+                            <div className="flex gap-1.5">
+                              {(
+                                [
+                                  ["anime", "二次元"],
+                                  ["real", "三次元"],
+                                ] as const
+                              ).map(([wKey, wLabel]) => (
+                                <button
+                                  key={wKey}
+                                  type="button"
+                                  onClick={() => setEditing({ ...editing, world: wKey })}
+                                  className={cn(
+                                    "flex-1 cursor-pointer rounded-pill py-1 text-[11px] font-medium transition-colors",
+                                    editing.world === wKey
+                                      ? "bg-fg text-canvas"
+                                      : "bg-surface-subtle text-fg-secondary"
+                                  )}
+                                >
+                                  {wLabel}
+                                </button>
+                              ))}
+                            </div>
+                            <Input
+                              value={editing.style}
+                              onChange={(e) => setEditing({ ...editing, style: e.target.value })}
+                              placeholder="风格名（如 动漫、街拍）"
+                              className="h-8 text-xs"
+                            />
+                            <Input
+                              value={editing.title}
+                              onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+                              placeholder="文件名 / 标题"
+                              className="h-8 text-xs"
+                            />
+                            <div className="flex gap-1.5">
+                              <Button
+                                size="sm"
+                                disabled={moving}
+                                onClick={handleMove}
+                                className="h-7 flex-1 text-[11px]"
+                              >
+                                <Check className="h-3 w-3" />
+                                {moving ? "保存中…" : "保存移动"}
+                              </Button>
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                disabled={moving}
+                                onClick={() => setEditing(null)}
+                                className="h-7 px-2.5 text-[11px]"
+                              >
+                                取消
+                              </Button>
+                            </div>
+                          </div>
                         )}
                       </figcaption>
                     </figure>

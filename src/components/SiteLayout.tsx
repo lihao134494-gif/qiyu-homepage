@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUp, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
@@ -17,7 +17,35 @@ const NAV_ITEMS = [
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const { mode, cycleMode } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      "/": "埼玉｜二次元创作与三次元摄影",
+      "/gallery": "公开相册｜埼玉",
+      "/manage": "管理照片｜埼玉",
+      "/works/asuka": "明日香｜埼玉",
+      "/works/homepage": "山坡工作室｜埼玉",
+    };
+    document.title = titles[location.pathname] || "埼玉｜二次元创作与三次元摄影";
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   const themeLabel = mode === "system" ? "跟随系统" : mode === "dark" ? "暗色模式" : "浅色模式";
   const ThemeIcon = mode === "system" ? Monitor : mode === "dark" ? Moon : Sun;
@@ -25,6 +53,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-dvh flex-col">
       <AmbientBackdrop />
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent/70"
+      />
 
       {/* cosmos.so 风格：轻盈居中悬浮毛玻璃顶栏 */}
       <header className="sticky top-0 z-40 pt-3 pb-2">
@@ -151,6 +184,24 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {showTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.92 }}
+            transition={{ duration: 0.22, ease: COSMOS_EASE }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="回到顶部"
+            title="回到顶部"
+            className="fixed right-5 bottom-6 z-30 grid h-10 w-10 cursor-pointer place-items-center rounded-pill border border-line bg-glass-strong text-fg-secondary shadow-soft backdrop-blur-xl transition-colors hover:border-line-strong hover:text-fg"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

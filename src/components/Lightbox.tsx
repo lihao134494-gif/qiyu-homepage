@@ -591,7 +591,7 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
                 window.clearTimeout(stateRef.current.singleTapTimer);
                 toggleFullBleed(e.clientX, e.clientY);
               }}
-              className="max-h-[calc(100dvh-120px)] max-w-[calc(100vw-24px)] sm:max-w-[calc(100vw-130px)] rounded-sm object-contain shadow-2xl will-change-transform"
+              className="max-h-[calc(100dvh-160px)] max-w-[calc(100vw-24px)] sm:max-w-[calc(100vw-130px)] rounded-sm object-contain shadow-2xl will-change-transform"
             />
           </div>
 
@@ -623,14 +623,40 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
             </>
           )}
 
-          {/* 底部极淡操作提示 */}
+          {/* 底部缩略图胶片条（多图时显示） + 操作提示 */}
           <div
             className={cn(
-              "pointer-events-none fixed bottom-4 left-1/2 z-30 hidden -translate-x-1/2 rounded-pill bg-black/45 px-3.5 py-1 text-[11px] text-white/70 backdrop-blur-md transition-opacity duration-200 sm:block",
-              immersive && "opacity-0"
+              "fixed inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 px-4 transition-all duration-200",
+              immersive && "pointer-events-none translate-y-2 opacity-0"
             )}
           >
-            双击铺满全屏 · 触控板双指缩放/平移 · 左右切换 · Esc 关闭
+            {items.length > 1 && (
+              <div
+                aria-label="缩略图快速切换"
+                className="flex max-w-[min(92vw,560px)] items-center gap-1.5 overflow-x-auto rounded-pill border border-white/15 bg-black/50 p-1.5 backdrop-blur-md"
+              >
+                {items.map((item, i) => (
+                  <button
+                    key={`${item.src}-${i}`}
+                    type="button"
+                    onClick={() => switchPhoto(i)}
+                    aria-label={`切换到第 ${i + 1} 张`}
+                    aria-current={i === index ? "true" : undefined}
+                    className={cn(
+                      "h-10 w-10 shrink-0 cursor-pointer overflow-hidden rounded-sm border transition-all",
+                      i === index
+                        ? "border-white/90 opacity-100 scale-105"
+                        : "border-transparent opacity-50 hover:opacity-85"
+                    )}
+                  >
+                    <img src={item.src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="pointer-events-none hidden rounded-pill bg-black/45 px-3.5 py-1 text-[11px] text-white/70 backdrop-blur-md sm:block">
+              双击铺满全屏 · 触控板双指缩放/平移 · 左右切换 · Esc 关闭
+            </div>
           </div>
         </div>
       )}

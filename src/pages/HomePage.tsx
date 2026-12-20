@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Camera, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, Copy, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { FadeIn, PageTransition } from "@/components/Motion";
+import { ProgressiveImage } from "@/components/ProgressiveImage";
 import { useLightbox, type LightboxItem } from "@/components/Lightbox";
 import { fetchManifest, flattenManifest, type GalleryPhoto } from "@/lib/gallery";
 import { COSMOS_EASE } from "@/lib/utils";
@@ -20,7 +21,16 @@ const REAL_SERVICES = [
 
 export function HomePage() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
+  const [copied, setCopied] = useState(false);
   const { open } = useLightbox();
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("lihao134494@gmail.com");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
 
   useEffect(() => {
     fetchManifest()
@@ -143,16 +153,14 @@ export function HomePage() {
                 transition={{ duration: 0.5, delay: (idx % 3) * 0.06, ease: COSMOS_EASE }}
                 className="group mb-gap-md break-inside-avoid overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
-                <div className="relative overflow-hidden bg-surface-subtle">
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    onClick={(e) => open(curated, idx, e.currentTarget)}
-                    className="block w-full cursor-zoom-in object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  />
-                </div>
+                <ProgressiveImage
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  onClick={(e) => open(curated, idx, e.currentTarget)}
+                  className="cursor-zoom-in object-cover group-hover:scale-[1.025]"
+                />
                 <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-xs">
                   <span className="truncate font-medium text-fg">{item.caption}</span>
                   {item.badge && (
@@ -292,15 +300,34 @@ export function HomePage() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
-                  <a href="mailto:lihao134494@gmail.com">
-                    <Button variant="primary" size="lg" className="w-full justify-between">
-                      <span className="inline-flex items-center gap-2">
-                        <Mail className="h-4 w-4" />
-                        lihao134494@gmail.com
-                      </span>
-                      <ArrowUpRight className="h-4 w-4" />
+                  <div className="flex gap-2">
+                    <a href="mailto:lihao134494@gmail.com" className="flex-1">
+                      <Button variant="primary" size="lg" className="w-full justify-between">
+                        <span className="inline-flex items-center gap-2 truncate">
+                          <Mail className="h-4 w-4 shrink-0" />
+                          <span className="truncate">lihao134494@gmail.com</span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" />
+                      </Button>
+                    </a>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={copyEmail}
+                      aria-label="复制邮箱地址"
+                      title="复制邮箱地址"
+                      className="shrink-0 px-3.5"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4 text-accent" />
+                          <span className="hidden sm:inline text-xs">已复制</span>
+                        </>
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
                     </Button>
-                  </a>
+                  </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <Link to="/gallery">
                       <Button variant="secondary" className="w-full">
