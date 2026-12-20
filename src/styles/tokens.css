@@ -1,88 +1,107 @@
 /* ==========================================================================
-   Global Design Tokens — Low-Contrast Editorial System (cosmos.so inspired)
-   所有颜色、圆角、边距、动效曲线统一在此定义，全项目通过语义 Token 使用。
+   Global Design Tokens — Cosmos.so Curatorial Design System
+   全站严格统一的色彩、双画布表面、字阶、圆角、间距与动效 Token。
    ========================================================================== */
 
 :root {
-  /* Palette: Light (柔和石膏浅色调，低对比度不刺眼) */
-  --bg-canvas: #f7f6f3;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #efeee8;
-  --bg-glass: rgba(247, 246, 243, 0.76);
-  --bg-glass-strong: rgba(255, 255, 255, 0.86);
+  /* Dual-Canvas Surfaces (Light: 画廊纯白 + 暖编辑纸张白) */
+  --bg-canvas: #ffffff;
+  --bg-paper: #f7f5f3;
+  --bg-surface: #fcfbfa;
+  --bg-surface-subtle: #f2f1f0;
+  --bg-surface-hover: #e8e6e4;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-paper: rgba(247, 245, 243, 0.82);
+  --bg-scrim: rgba(13, 13, 13, 0.40);
 
-  --fg-primary: #232320;
-  --fg-secondary: #6d6c66;
-  --fg-muted: #98968e;
+  /* Warm Grayscale Text Hierarchy */
+  --fg-primary: #0d0d0d;
+  --fg-secondary: #6e6a69;
+  --fg-muted: #9a9796;
+  --fg-subtle: #d0cdcd;
+  --fg-inverted: #ffffff;
 
-  --border-subtle: rgba(35, 35, 32, 0.08);
-  --border-strong: rgba(35, 35, 32, 0.16);
+  /* Hairline Borders */
+  --border-subtle: rgba(13, 13, 13, 0.08);
+  --border-strong: rgba(13, 13, 13, 0.16);
 
-  --accent: #52685a;
-  --accent-soft: rgba(82, 104, 90, 0.10);
-  --accent-fg: #f9f8f5;
+  /* Minimal Accents */
+  --accent: #0d0d0d;
+  --accent-soft: #f2f1f0;
+  --accent-fg: #ffffff;
 
-  --warm: #9e6b5b;
-  --warm-soft: rgba(158, 107, 91, 0.11);
+  --warm: #6e6a69;
+  --warm-soft: #f2f1f0;
 
-  --danger: #b56155;
-  --danger-soft: rgba(181, 97, 85, 0.10);
+  --danger: #b54d42;
+  --danger-soft: rgba(181, 77, 66, 0.10);
 
-  --shadow-soft: 0 1px 2px rgba(24, 24, 22, 0.04), 0 12px 32px -16px rgba(24, 24, 22, 0.08);
-  --shadow-lift: 0 4px 12px rgba(24, 24, 22, 0.05), 0 24px 48px -20px rgba(24, 24, 22, 0.12);
+  /* Cosmos Shadows */
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 2px 12px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lift: 0 8px 28px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
 
-  /* Layout & Spacing Tokens (全站统一边距) */
-  --container-max: 76rem;
-  --space-page-x: clamp(1rem, 3.2vw, 2.5rem);
-  --space-section-y: clamp(2.75rem, 6vw, 5rem);
-  --space-card: clamp(1.25rem, 2.4vw, 1.875rem);
+  /* Layout & Spacing Tokens (对齐 cosmos.so 32px 页面边距与 28-32px 画廊间距) */
+  --container-max: 90rem;
+  --layout-header-h: 4.75rem;
+  --space-page-x: clamp(1rem, 2.5vw, 2rem);
+  --space-section-y: clamp(2.5rem, 5.5vw, 4.5rem);
+  --space-card: clamp(1.25rem, 2.2vw, 1.75rem);
   --space-gap-xs: 0.5rem;
   --space-gap-sm: 0.75rem;
-  --space-gap-md: 1.25rem;
+  --space-gap-md: 1.5rem;
   --space-gap-lg: 2rem;
 
-  /* Radius Tokens */
+  /* Radius Tokens (cosmos 灵魂：单图 3px 极微圆角，合集三联卡 16px，按钮全药丸) */
+  --radius-element: 0.1875rem;
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
   --radius-pill: 9999px;
 
   /* Motion Tokens */
   --ease-cosmos: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
+  --ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
   --duration-base: 320ms;
   --duration-slow: 540ms;
 
   /* Typography */
   --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-  --font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .dark {
-  /* Palette: Dark (低对比度深炭灰，柔和护眼，非纯黑) */
-  --bg-canvas: #141413;
-  --bg-surface: #1b1b19;
-  --bg-surface-subtle: #232320;
-  --bg-glass: rgba(20, 20, 19, 0.78);
-  --bg-glass-strong: rgba(27, 27, 25, 0.88);
+  /* Dark Mode (cosmos.so 柔和炭黑 #141414，非纯黑，柔和低对比度) */
+  --bg-canvas: #141414;
+  --bg-paper: #191818;
+  --bg-surface: #212020;
+  --bg-surface-subtle: #2b2a2a;
+  --bg-surface-hover: #353434;
+  --bg-glass: rgba(20, 20, 20, 0.82);
+  --bg-glass-paper: rgba(25, 24, 24, 0.84);
+  --bg-scrim: rgba(0, 0, 0, 0.48);
 
-  --fg-primary: #e8e6e0;
-  --fg-secondary: #9a9890;
-  --fg-muted: #6c6b65;
+  --fg-primary: #f5f4f2;
+  --fg-secondary: #aeabab;
+  --fg-muted: #8a8787;
+  --fg-subtle: #454343;
+  --fg-inverted: #0d0d0d;
 
-  --border-subtle: rgba(232, 230, 224, 0.08);
-  --border-strong: rgba(232, 230, 224, 0.17);
+  --border-subtle: rgba(247, 245, 243, 0.10);
+  --border-strong: rgba(247, 245, 243, 0.18);
 
-  --accent: #a2b8a9;
-  --accent-soft: rgba(162, 184, 169, 0.14);
-  --accent-fg: #141413;
+  --accent: #f5f4f2;
+  --accent-soft: #2b2a2a;
+  --accent-fg: #141414;
 
-  --warm: #cfa191;
-  --warm-soft: rgba(207, 161, 145, 0.13);
+  --warm: #aeabab;
+  --warm-soft: #2b2a2a;
 
-  --danger: #dc8c7e;
-  --danger-soft: rgba(220, 140, 126, 0.14);
+  --danger: #e28378;
+  --danger-soft: rgba(226, 131, 120, 0.14);
 
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 36px -18px rgba(0, 0, 0, 0.45);
-  --shadow-lift: 0 6px 18px rgba(0, 0, 0, 0.25), 0 28px 56px -20px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.38);
+  --shadow-lift: 0 12px 36px rgba(0, 0, 0, 0.48);
 }

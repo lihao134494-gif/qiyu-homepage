@@ -5,14 +5,20 @@
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
+  --color-paper: var(--bg-paper);
   --color-surface: var(--bg-surface);
   --color-surface-subtle: var(--bg-surface-subtle);
+  --color-surface-hover: var(--bg-surface-hover);
   --color-glass: var(--bg-glass);
-  --color-glass-strong: var(--bg-glass-strong);
+  --color-glass-paper: var(--bg-glass-paper);
+  --color-glass-strong: var(--bg-surface);
+  --color-scrim: var(--bg-scrim);
 
   --color-fg: var(--fg-primary);
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-inverted: var(--fg-inverted);
 
   --color-line: var(--border-subtle);
   --color-line-strong: var(--border-strong);
@@ -34,16 +40,18 @@
   --spacing-gap-md: var(--space-gap-md);
   --spacing-gap-lg: var(--space-gap-lg);
 
+  --radius-element: var(--radius-element);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-pill: var(--radius-pill);
 
   --shadow-soft: var(--shadow-soft);
+  --shadow-medium: var(--shadow-medium);
   --shadow-lift: var(--shadow-lift);
 
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
 }
 
 @layer base {
@@ -66,13 +74,13 @@
   }
 
   ::selection {
-    background-color: var(--accent-soft);
+    background-color: var(--bg-surface-subtle);
     color: var(--fg-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--fg-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -85,6 +93,15 @@
 
 .section-pad {
   padding-block: var(--space-section-y);
+}
+
+/* 隐藏水平滚动条（用于分类 Tab 与合集横向条） */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* View Transitions API — 照片飞跃全屏预览动画 */
@@ -105,12 +122,12 @@ html.lb-open body {
   height: 100%;
   object-fit: cover;
   overflow: clip;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-element);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 240ms;
+  animation-duration: 220ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
