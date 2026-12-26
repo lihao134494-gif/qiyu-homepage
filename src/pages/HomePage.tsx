@@ -43,10 +43,10 @@ const FEATURED_SERIES = [
     to: "/gallery?q=花房写真",
   },
   {
-    title: "泳池夏日",
-    sub: "泳池外景 · 17 张",
-    src: "./gallery/real/泳池外景/泳池夏日-04.jpg",
-    to: "/gallery?q=泳池夏日",
+    title: "喜多川泳池私设",
+    sub: "私设 · 17 张",
+    src: "./gallery/anime/私设/喜多川泳池私设-04.jpg",
+    to: "/gallery?q=喜多川",
   },
 ];
 
