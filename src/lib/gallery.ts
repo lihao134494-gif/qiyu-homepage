@@ -102,14 +102,21 @@ export const FEATURED_WORKS: GalleryPhoto[] = [
   },
 ];
 
+const SEARCH_ALIASES: Record<string, string[]> = {
+  "泳池夏日": ["喜多川泳池私设", "泳池"],
+  "泳池外景": ["喜多川泳池私设", "私设"],
+};
+
 export function matchesSearch(photo: GalleryPhoto, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase();
   if (!q) return true;
   const hay = `${photo.title} ${photo.style} ${photo.worldLabel} ${photo.path}`.toLowerCase();
   if (hay.includes(q)) return true;
+  const aliases = SEARCH_ALIASES[q];
+  if (aliases && aliases.some((a) => hay.includes(a.toLowerCase()))) return true;
   const tokens = q.split(/\s+/).filter(Boolean);
   if (tokens.length > 1 && tokens.every((t) => hay.includes(t))) return true;
-  const core = q.replace(/(角色|摄影|照片|作品|风格|人像)$/g, "").trim();
+  const core = q.replace(/(角色|摄影|照片|作品|风格|人像|夏日)$/g, "").trim();
   if (core.length >= 2 && hay.includes(core)) return true;
   return false;
 }

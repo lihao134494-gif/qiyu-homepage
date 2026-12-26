@@ -120,11 +120,11 @@ export function GalleryPage() {
         <div className="page-shell">
           {/* Cosmos 风格水平分类 Tab + 右侧搜索与上传入口 */}
           <div className="flex flex-col gap-4 pb-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
               <div
                 role="tablist"
                 aria-label="作品世界分类"
-                className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
+                className="no-scrollbar flex shrink-0 items-center gap-1.5 overflow-x-auto"
               >
                 {(
                   [
