@@ -116,7 +116,7 @@ export function GalleryPage() {
 
   return (
     <PageTransition>
-      <section className="bg-canvas py-8 sm:py-10">
+      <section className="py-8 sm:py-10">
         <div className="page-shell">
           {/* Cosmos 风格水平分类 Tab + 右侧搜索与上传入口 */}
           <div className="flex flex-col gap-4 pb-6">

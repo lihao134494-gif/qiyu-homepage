@@ -130,7 +130,7 @@ export function HomePage() {
   return (
     <PageTransition>
       {/* 1. 紧凑型摄影师首屏：左文右图 */}
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="page-shell">
           <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             {/* 左侧简洁介绍 */}
@@ -237,7 +237,7 @@ export function HomePage() {
       </section>
 
       {/* 2. 竖版精选专题（不裁切人像，4 张一眼看完主力风格） */}
-      <section className="bg-canvas py-14 sm:py-16">
+      <section className="border-t border-line/70 py-14 sm:py-16">
         <div className="page-shell">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <h2 className="text-lg font-semibold tracking-[-0.02em] text-fg sm:text-xl">
@@ -274,7 +274,7 @@ export function HomePage() {
       </section>
 
       {/* 3. 代表作精选墙（只放 12 张，避免首页过长） */}
-      <section className="border-t border-line bg-canvas py-14 sm:py-16">
+      <section className="border-t border-line/70 py-14 sm:py-16">
         <div className="page-shell">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <h2 className="text-lg font-semibold tracking-[-0.02em] text-fg sm:text-xl">
@@ -297,7 +297,7 @@ export function HomePage() {
       </section>
 
       {/* 4. 场照接单价目表 & 约拍联系 */}
-      <section id="contact" className="border-t border-line bg-paper py-14 sm:py-18">
+      <section id="contact" className="border-t border-line/70 bg-paper/45 py-14 backdrop-blur-[2px] sm:py-18">
         <div className="page-shell">
           <div className="mx-auto max-w-5xl space-y-8">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
