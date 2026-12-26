@@ -1,12 +1,117 @@
 {
   "anime": {
+    "Cosplay正片": [
+      "gallery/anime/Cosplay正片/霓虹夜拍-10.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-09.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-08.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-07.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-06.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-05.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-04.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-03.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-02.jpg",
+      "gallery/anime/Cosplay正片/霓虹夜拍-01.jpg"
+    ],
     "精选": [
       "gallery/anime/DSC08108.jpg",
       "gallery/anime/DSC08036.jpg"
     ],
     "动漫": [
       "gallery/anime/动漫/知更鸟.jpg"
+    ],
+    "漫展场照": [
+      "gallery/anime/漫展场照/梦乡暗黑-02.jpg",
+      "gallery/anime/漫展场照/梦乡暗黑-01.jpg",
+      "gallery/anime/漫展场照/梦乡天使-15.jpg",
+      "gallery/anime/漫展场照/梦乡天使-14.jpg",
+      "gallery/anime/漫展场照/梦乡天使-13.jpg",
+      "gallery/anime/漫展场照/梦乡天使-12.jpg",
+      "gallery/anime/漫展场照/梦乡天使-11.jpg",
+      "gallery/anime/漫展场照/梦乡天使-10.jpg",
+      "gallery/anime/漫展场照/梦乡天使-09.jpg",
+      "gallery/anime/漫展场照/梦乡天使-08.jpg",
+      "gallery/anime/漫展场照/梦乡天使-07.jpg",
+      "gallery/anime/漫展场照/梦乡天使-06.jpg",
+      "gallery/anime/漫展场照/梦乡天使-05.jpg",
+      "gallery/anime/漫展场照/梦乡天使-04.jpg",
+      "gallery/anime/漫展场照/梦乡天使-03.jpg",
+      "gallery/anime/漫展场照/梦乡天使-02.jpg",
+      "gallery/anime/漫展场照/梦乡天使-01.jpg",
+      "gallery/anime/漫展场照/悦来漫展-05.jpg",
+      "gallery/anime/漫展场照/悦来漫展-04.jpg",
+      "gallery/anime/漫展场照/悦来漫展-03.jpg",
+      "gallery/anime/漫展场照/悦来漫展-02.jpg",
+      "gallery/anime/漫展场照/悦来漫展-01.jpg",
+      "gallery/anime/漫展场照/千夏漫展-03.jpg",
+      "gallery/anime/漫展场照/千夏漫展-02.jpg",
+      "gallery/anime/漫展场照/千夏漫展-01.jpg"
     ]
   },
-  "real": {}
+  "real": {
+    "人像写真": [
+      "gallery/real/人像写真/鹅岭剑客-02.jpg",
+      "gallery/real/人像写真/鹅岭剑客-01.jpg",
+      "gallery/real/人像写真/花房写真-12.jpg",
+      "gallery/real/人像写真/花房写真-11.jpg",
+      "gallery/real/人像写真/花房写真-10.jpg",
+      "gallery/real/人像写真/花房写真-09.jpg",
+      "gallery/real/人像写真/花房写真-08.jpg",
+      "gallery/real/人像写真/花房写真-07.jpg",
+      "gallery/real/人像写真/花房写真-06.jpg",
+      "gallery/real/人像写真/花房写真-05.jpg",
+      "gallery/real/人像写真/花房写真-04.jpg",
+      "gallery/real/人像写真/花房写真-03.jpg",
+      "gallery/real/人像写真/花房写真-02.jpg",
+      "gallery/real/人像写真/花房写真-01.jpg",
+      "gallery/real/人像写真/石阶汉服-03.jpg",
+      "gallery/real/人像写真/石阶汉服-02.jpg",
+      "gallery/real/人像写真/石阶汉服-01.jpg",
+      "gallery/real/人像写真/复古夜景-06.jpg",
+      "gallery/real/人像写真/复古夜景-05.jpg",
+      "gallery/real/人像写真/复古夜景-04.jpg",
+      "gallery/real/人像写真/复古夜景-03.jpg",
+      "gallery/real/人像写真/复古夜景-02.jpg",
+      "gallery/real/人像写真/复古夜景-01.jpg"
+    ],
+    "泳池外景": [
+      "gallery/real/泳池外景/泳池夏日-17.jpg",
+      "gallery/real/泳池外景/泳池夏日-16.jpg",
+      "gallery/real/泳池外景/泳池夏日-15.jpg",
+      "gallery/real/泳池外景/泳池夏日-14.jpg",
+      "gallery/real/泳池外景/泳池夏日-13.jpg",
+      "gallery/real/泳池外景/泳池夏日-12.jpg",
+      "gallery/real/泳池外景/泳池夏日-11.jpg",
+      "gallery/real/泳池外景/泳池夏日-10.jpg",
+      "gallery/real/泳池外景/泳池夏日-09.jpg",
+      "gallery/real/泳池外景/泳池夏日-08.jpg",
+      "gallery/real/泳池外景/泳池夏日-07.jpg",
+      "gallery/real/泳池外景/泳池夏日-06.jpg",
+      "gallery/real/泳池外景/泳池夏日-05.jpg",
+      "gallery/real/泳池外景/泳池夏日-04.jpg",
+      "gallery/real/泳池外景/泳池夏日-03.jpg",
+      "gallery/real/泳池外景/泳池夏日-02.jpg",
+      "gallery/real/泳池外景/泳池夏日-01.jpg"
+    ],
+    "街拍": [
+      "gallery/real/街拍/绿心漫步-19.jpg",
+      "gallery/real/街拍/绿心漫步-18.jpg",
+      "gallery/real/街拍/绿心漫步-17.jpg",
+      "gallery/real/街拍/绿心漫步-16.jpg",
+      "gallery/real/街拍/绿心漫步-15.jpg",
+      "gallery/real/街拍/绿心漫步-14.jpg",
+      "gallery/real/街拍/绿心漫步-13.jpg",
+      "gallery/real/街拍/绿心漫步-12.jpg",
+      "gallery/real/街拍/绿心漫步-11.jpg",
+      "gallery/real/街拍/绿心漫步-10.jpg",
+      "gallery/real/街拍/绿心漫步-09.jpg",
+      "gallery/real/街拍/绿心漫步-08.jpg",
+      "gallery/real/街拍/绿心漫步-07.jpg",
+      "gallery/real/街拍/绿心漫步-06.jpg",
+      "gallery/real/街拍/绿心漫步-05.jpg",
+      "gallery/real/街拍/绿心漫步-04.jpg",
+      "gallery/real/街拍/绿心漫步-03.jpg",
+      "gallery/real/街拍/绿心漫步-02.jpg",
+      "gallery/real/街拍/绿心漫步-01.jpg"
+    ]
+  }
 }
