@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Mail, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, ChevronDown, Copy, Mail, Search, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { PageTransition } from "@/components/Motion";
 import { MasonryWall } from "@/components/MasonryWall";
 import { useLightbox, type LightboxItem } from "@/components/Lightbox";
@@ -10,6 +11,19 @@ import { fetchManifest, flattenManifest, type GalleryPhoto } from "@/lib/gallery
 import { COSMOS_EASE, cn } from "@/lib/utils";
 
 const HERO_TOPICS = ["动漫角色", "幻想光影", "城市街拍", "人物情绪"];
+
+const COMMISSION_TIERS = [
+  { id: "t1", price: 60, count: 4, duoAdd: 30, tag: "轻享档" },
+  { id: "t2", price: 80, count: 6, duoAdd: 40, tag: "热门推荐", featured: true },
+  { id: "t3", price: 100, count: 9, duoAdd: 50, tag: "九宫格" },
+];
+
+const COMMISSION_NOTES = [
+  "定金 ¥20，当天返图",
+  "亮调 / 暗调皆可拍",
+  "尼康 Z5",
+  "四灯阵 / 毯子 / 梯子 / 圆台",
+];
 
 // Hero 四周环绕漂浮卡片的位置（仅桌面端展示，模拟 cosmos.so 空间感）
 const ORBIT_SLOTS = [
@@ -344,62 +358,134 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Band 3: 暖纸白极简约拍与联系 */}
+      {/* Band 3: 暖纸白 — 场照接单价目表 & 约拍联系（cn 埼玉） */}
       <section id="contact" className="border-t border-line bg-paper py-16 sm:py-20">
         <div className="page-shell">
-          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-            <div>
-              <p className="text-xs font-medium tracking-[0.14em] text-fg-muted uppercase">
-                Booking &amp; Collaboration
-              </p>
-              <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">
-                想约拍、合作，或者聊一个还没成形的画面？
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
-                无论是漫展返图、角色约拍，还是街拍、棚拍与个人写真，告诉我城市、拍摄方向和大致时间，我们从想法开始聊。
-              </p>
+          <div className="mx-auto max-w-5xl space-y-10">
+            {/* 头部 */}
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="default" className="text-[11px] tracking-[0.12em] uppercase">
+                    场照接单 · CN 埼玉
+                  </Badge>
+                  <Badge variant="outline" className="text-[11px]">
+                    <Sparkles className="h-3 w-3" />
+                    欢迎扩列
+                  </Badge>
+                </div>
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">
+                  漫展场照接单 &amp; 个人约拍
+                </h2>
+                <p className="mt-2 text-sm text-fg-secondary">
+                  定金 ¥20，当天返图。亮调暗调皆可拍，可单人也可双人拼拍。
+                </p>
+              </div>
+              <p className="text-xs text-fg-muted">支持漫展场照 / 角色约拍 / 日常写真</p>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              <div className="flex gap-2">
-                <a href="mailto:lihao134494@gmail.com" className="flex-1">
-                  <Button variant="primary" size="lg" className="w-full justify-between">
-                    <span className="inline-flex items-center gap-2 truncate">
-                      <Mail className="h-4 w-4 shrink-0" />
-                      <span className="truncate">lihao134494@gmail.com</span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0" />
-                  </Button>
-                </a>
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  onClick={copyEmail}
-                  aria-label="复制邮箱地址"
-                  title="复制邮箱地址"
-                  className="shrink-0 px-3.5"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4" />
-                      <span className="hidden text-xs sm:inline">已复制</span>
-                    </>
-                  ) : (
-                    <Copy className="h-4 w-4" />
+            {/* 三档极简价目卡 */}
+            <div className="grid gap-4 sm:grid-cols-3">
+              {COMMISSION_TIERS.map((tier) => (
+                <div
+                  key={tier.id}
+                  className={cn(
+                    "flex flex-col justify-between rounded-lg border p-card transition-all duration-200",
+                    tier.featured
+                      ? "border-line-strong bg-canvas shadow-medium"
+                      : "border-line bg-surface hover:border-line-strong"
                   )}
-                </Button>
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-fg-muted">{tier.tag}</span>
+                      <span className="rounded-pill bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-fg-secondary">
+                        {tier.count} 张
+                      </span>
+                    </div>
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="text-3xl font-bold tracking-[-0.03em] text-fg tabular-nums">
+                        ¥{tier.price}
+                      </span>
+                      <span className="text-xs text-fg-muted">/ {tier.count} 张</span>
+                    </div>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-line pt-3.5 text-xs">
+                    <span className="text-fg-secondary">双人同行</span>
+                    <span className="font-medium text-fg tabular-nums">+¥{tier.duoAdd}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 器材与拍摄说明条 */}
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-canvas/80 px-4 py-3.5">
+              <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-fg">
+                <Camera className="h-3.5 w-3.5 text-fg-muted" />
+                拍摄配置与说明
+              </span>
+              {COMMISSION_NOTES.map((note) => (
+                <span
+                  key={note}
+                  className="rounded-pill bg-surface-subtle px-3 py-1 text-xs text-fg-secondary"
+                >
+                  {note}
+                </span>
+              ))}
+            </div>
+
+            {/* 预约联系方式 */}
+            <div className="grid gap-6 border-t border-line pt-8 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+              <div>
+                <h3 className="text-lg font-medium tracking-[-0.02em] text-fg">
+                  想约拍、扩列，或预约下一场漫展场照？
+                </h3>
+                <p className="mt-1.5 text-sm text-fg-secondary">
+                  发邮件告诉我漫展/城市、角色、期望档位和大致时间，看到就会尽快回复。
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <Link to="/gallery">
-                  <Button variant="secondary" className="w-full">
-                    浏览全部相册
+
+              <div className="flex flex-col gap-2.5">
+                <div className="flex gap-2">
+                  <a href="mailto:lihao134494@gmail.com" className="flex-1">
+                    <Button variant="primary" size="lg" className="w-full justify-between">
+                      <span className="inline-flex items-center gap-2 truncate">
+                        <Mail className="h-4 w-4 shrink-0" />
+                        <span className="truncate">lihao134494@gmail.com</span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
+                    </Button>
+                  </a>
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    onClick={copyEmail}
+                    aria-label="复制邮箱地址"
+                    title="复制邮箱地址"
+                    className="shrink-0 px-3.5"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        <span className="hidden text-xs sm:inline">已复制</span>
+                      </>
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
                   </Button>
-                </Link>
-                <Link to="/manage">
-                  <Button variant="secondary" className="w-full">
-                    上传 / 管理作品
-                  </Button>
-                </Link>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link to="/gallery">
+                    <Button variant="secondary" className="w-full">
+                      浏览全部相册
+                    </Button>
+                  </Link>
+                  <Link to="/manage">
+                    <Button variant="secondary" className="w-full">
+                      上传 / 管理作品
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
