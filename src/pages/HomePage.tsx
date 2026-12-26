@@ -194,12 +194,12 @@ export function HomePage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.54, delay: 0.08, ease: COSMOS_EASE }}
-              className="grid grid-cols-2 gap-3 sm:gap-4"
+              className="grid h-[380px] grid-cols-2 gap-3 sm:h-[480px] sm:gap-4 lg:h-[520px]"
             >
               <button
                 type="button"
                 onClick={(e) => open(heroCollage, 0, e.currentTarget.querySelector("img"))}
-                className="group relative aspect-[3/4] overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
+                className="group relative h-full overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
               >
                 <img
                   src={heroCollage[0].src}
@@ -207,11 +207,11 @@ export function HomePage() {
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </button>
-              <div className="grid grid-rows-2 gap-3 sm:gap-4">
+              <div className="grid h-full grid-rows-2 gap-3 sm:gap-4">
                 <button
                   type="button"
                   onClick={(e) => open(heroCollage, 1, e.currentTarget.querySelector("img"))}
-                  className="group relative overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
+                  className="group relative h-full overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
                 >
                   <img
                     src={heroCollage[1].src}
@@ -222,7 +222,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={(e) => open(heroCollage, 2, e.currentTarget.querySelector("img"))}
-                  className="group relative overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
+                  className="group relative h-full overflow-hidden rounded-md border border-line bg-surface-subtle cursor-zoom-in"
                 >
                   <img
                     src={heroCollage[2].src}
