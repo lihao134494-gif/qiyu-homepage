@@ -6,7 +6,7 @@
  */
 export function EditorialBackdrop() {
   return (
-    <div aria-hidden="true" className="editorial-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="editorial-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* 慢呼吸弥散光斑层 */}
       <div className="editorial-orb editorial-orb--a" />
       <div className="editorial-orb editorial-orb--b" />

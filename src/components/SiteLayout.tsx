@@ -80,7 +80,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const ThemeIcon = mode === "system" ? Monitor : mode === "dark" ? Moon : Sun;
 
   return (
-    <div className="relative flex min-h-dvh flex-col text-fg">
+    <div className="relative isolate flex min-h-dvh flex-col text-fg">
       <EditorialBackdrop />
       <motion.div
         aria-hidden="true"
@@ -233,12 +233,12 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </header>
 
-      <main className="flex-1" key={location.pathname}>
+      <main className="relative z-10 flex-1" key={location.pathname}>
         {children}
       </main>
 
       {/* 极简半透明暖纸底页脚 */}
-      <footer className="border-t border-line bg-paper/50 py-10 backdrop-blur-sm">
+      <footer className="relative z-10 border-t border-line bg-paper/50 py-10 backdrop-blur-sm">
         <div className="page-shell flex flex-col items-start justify-between gap-4 text-xs text-fg-muted sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
             <CosmosDotsMark />
