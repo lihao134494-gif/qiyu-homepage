@@ -21,8 +21,7 @@ const COMMISSION_TIERS = [
 const COMMISSION_NOTES = [
   "定金 ¥20，当天返图",
   "亮调 / 暗调皆可拍",
-  "尼康 Z5",
-  "四灯阵 / 毯子 / 梯子 / 圆台",
+  "索尼 A7M5",
 ];
 
 // Hero 四周环绕漂浮卡片的位置（仅桌面端展示，模拟 cosmos.so 空间感）
